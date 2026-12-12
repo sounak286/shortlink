@@ -26,6 +26,10 @@ curl -i "$API_URL/example"
 
 The deployment is not performed automatically. You must configure AWS credentials and deploy into your own account. For production, restrict who may create links, add abuse controls, configure alerts and set an appropriate rate limit; this public API is not an abuse-proof production deployment. See [security](docs/security.md).
 
+## Web interface
+
+The Next.js interface sends creation requests directly to the deployed API. Set the project environment variable `SHORTENER_API_URL` to the HTTPS `ApiUrl` stack output (including any API mapping path) and redeploy the web interface. Until it is configured, the form shows a setup message and cannot create links. Link creation remains public under the current SAM template; the interface does not add authentication or abuse controls.
+
 ## Documentation
 
 - [Data model](docs/data-model.md)
